@@ -1,0 +1,40 @@
+---
+title: MDX example
+description: JSX inside Markdown, including your own shadcn components.
+---
+
+MDX lets you drop React components straight into the page.
+
+## Built-in components
+
+<Tabs items={["npm", "pnpm"]}>
+  <Tab value="npm">
+
+```bash
+npm install fumadocs-ui
+```
+
+  </Tab>
+  <Tab value="pnpm">
+
+```bash
+pnpm add fumadocs-ui
+```
+
+  </Tab>
+</Tabs>
+
+<Accordions>
+  <Accordion title="Can I use my own components?">
+    Yes. Register them in `components/mdx.tsx` and they are available in every
+    file without an import.
+  </Accordion>
+</Accordions>
+
+## Steps
+
+<Steps>
+<Step>Add a file to `content/docs`.</Step>
+<Step>Give it frontmatter with a `title`.</Step>
+<Step>It shows up in the sidebar.</Step>
+</Steps>

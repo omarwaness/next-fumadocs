@@ -1,0 +1,33 @@
+---
+title: Introduction
+description: Fumadocs running on top of the shadcn/ui theme.
+---
+
+Welcome. This site's documentation is powered by [Fumadocs](https://fumadocs.dev),
+styled with the same shadcn/ui design tokens as the rest of the app.
+
+## How it works
+
+- Content lives in `content/docs` as `.md` or `.mdx` files.
+- `lib/source.ts` turns that folder into a page tree.
+- `app/docs/[[...slug]]/page.tsx` renders a page; `app/docs/layout.tsx` renders the shell.
+
+<Callout title="Colors come from shadcn">
+  `fumadocs-ui/css/shadcn.css` maps every `--color-fd-*` variable onto the
+  shadcn tokens in `app/globals.css`, so changing your theme changes the docs.
+</Callout>
+
+## Components
+
+Fumadocs ships MDX components you can use without importing:
+
+<Cards>
+  <Card title="Customize the UI" href="https://fumadocs.dev/docs/guides/customize-ui" />
+  <Card title="Writing content" href="https://fumadocs.dev/docs/markdown" />
+</Cards>
+
+```tsx title="components/mdx.tsx"
+export function getMDXComponents(components?: MDXComponents): MDXComponents {
+  return { ...defaultMdxComponents, ...components }
+}
+```
